@@ -221,6 +221,12 @@
       "supplied_by": "Jack Grange (operator), About page handoff of 2026-11-03, for publication on aextilfederal.com/about",
       "processing": "560px square original, scaled to 480px. Resized with macOS sips; no retouching, no generated content, no embedded metadata.",
       "captured_from_workspace": "none — a photograph of a person, not a capture of any workspace"
+    },
+    {
+      "path": "assets/aextil-mark.glb",
+      "screen": "The 3D Aextil mark on the landing page",
+      "origin": "brand",
+      "captured_from_workspace": "none — our own mark as a 3D shape, not a capture of any workspace"
     }
   ],
   "retired_2026_09_15": [
