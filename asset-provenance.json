@@ -227,6 +227,42 @@
       "screen": "The 3D Aextil mark on the landing page",
       "origin": "brand",
       "captured_from_workspace": "none — our own mark as a 3D shape, not a capture of any workspace"
+    },
+    {
+      "path": "assets/set-light.webp",
+      "screen": "Studio backdrop, light mode",
+      "origin": "render",
+      "captured_from_workspace": "none: rendered in Blender by our own script, showing no company, customer or screen"
+    },
+    {
+      "path": "assets/set-dark.webp",
+      "screen": "Studio backdrop, dark mode",
+      "origin": "render",
+      "captured_from_workspace": "none: rendered in Blender by our own script, showing no company, customer or screen"
+    },
+    {
+      "path": "assets/device-laptop.webp",
+      "screen": "Laptop frame on the product page",
+      "origin": "render",
+      "captured_from_workspace": "none: rendered in Blender by our own script, showing no company, customer or screen"
+    },
+    {
+      "path": "assets/device-phone.webp",
+      "screen": "Phone frame on the product page",
+      "origin": "render",
+      "captured_from_workspace": "none: rendered in Blender by our own script, showing no company, customer or screen"
+    },
+    {
+      "path": "assets/shadow-laptop.webp",
+      "screen": "Shadow under the laptop",
+      "origin": "render",
+      "captured_from_workspace": "none: rendered in Blender by our own script, showing no company, customer or screen"
+    },
+    {
+      "path": "assets/shadow-phone.webp",
+      "screen": "Shadow under the phone",
+      "origin": "render",
+      "captured_from_workspace": "none: rendered in Blender by our own script, showing no company, customer or screen"
     }
   ],
   "retired_2026_09_15": [

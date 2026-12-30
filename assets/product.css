@@ -1,0 +1,90 @@
+/* Only what the product page adds. Type, color, tabs, lists, buttons and the closing band come from site.css, what every inner
+   page shares from pages.css, and the app on the screens from app-demo.css. */
+#demo{min-height:0;overflow:clip;touch-action:auto}
+#product{width:100%;height:auto;padding-block:clamp(6px,1.4vh,18px) clamp(14px,2vh,24px)}
+#product>.note{margin-top:clamp(12px,2vh,22px)}
+
+/* ---- The stage. The set, the devices and their shadows are separate pictures, all lit from the upper right (blender/build_devices.py).
+   --mw is the laptop's width in each state. Everything else on the stage is measured from the device in front. */
+.studio{position:relative;display:grid;justify-items:center;align-items:end;margin-inline:calc(50% - 50vw);padding-bottom:var(--foot);--foot:clamp(30px,min(8.5vh,8vw),96px)}
+.device{position:relative;isolation:isolate;grid-area:1/1;width:var(--dw);transform:translate(var(--x,0px),var(--y,0px));transform-origin:50% 96%;transition:scale .45s linear(0,.35 12%,.8 26%,1.09 42%,1.05 55%,.985 72%,1),filter .4s}
+.device img{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
+.device .shadow{position:absolute;z-index:-1;left:-60%;width:220%;max-width:none}#mac .shadow{bottom:calc(var(--dw)*-.0737)}#phone .shadow{bottom:calc(var(--dw)*-.104)}
+.pick{position:absolute;inset:0;z-index:3;padding:0;border:0;border-radius:24px;background:none}#mac .pick{inset:0 4% 0}
+@media(hover:hover){.device:has(.pick:hover){scale:1.028}}.device:has(.pick:focus-visible){scale:1.028}.device:has(.pick:active){scale:.99;transition-duration:.12s}
+.screen{position:absolute;overflow:hidden;background:#000}
+.app .bar{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between}
+.app .bar i{position:absolute;left:50%;transform:translateX(-50%);background:#000}
+#mac .screen{left:5.073%;top:2.860%;width:89.855%;height:83.612%;border-radius:2.1% 2.1% .3% .3%/3.2% 3.2% .5% .5%}
+#mac .app{width:900px;height:584.8px}
+#mac .bar{height:22px;padding:0 16px;font-size:12px;background:#04070c;color:#dfe6f0}
+#mac .bar i{top:0;width:112px;height:22px;border-radius:0 0 8px 8px}
+#phone .screen{left:4.246%;top:1.859%;width:91.508%;height:96.283%;border-radius:15.2%/7%}
+#phone .app{--fs:16.5px;width:390px;height:842.4px;padding:0 18px 26px;font-size:16px}
+#phone .app::after{content:"";position:absolute;left:50%;bottom:9px;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--ink)}
+#phone .bar{height:56px;padding:4px 14px 0;font-size:16px}
+#phone .bar i{top:12px;width:112px;height:32px;border-radius:17px}
+.bars{display:flex;gap:7px}.bars svg{height:12px;fill:currentColor}
+#phone .thread{flex:1 1 0;min-height:0;padding:0;border:0;gap:10px}
+#phone .talk{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none}
+#phone .said{max-width:calc(100% - 26px);margin-bottom:16px}#phone .reply{padding-inline:2px}#phone .reply .seek{left:2px}
+#phone .typed{max-width:calc(100% - 76px)}
+#panel{position:relative;overflow:hidden;flex:1 1 0;min-height:0;display:flex;flex-direction:column}#panel:focus-visible{outline-offset:-4px}
+#pane{position:relative;flex:1 1 0;min-height:0;overflow:hidden;scrollbar-width:none}
+
+/* Both on the stage: the iPhone stands in front of the laptop's right side. */
+#demo[data-open=""]{--mw:min(80vw,1240px,max(420px,(100svh - 348px)*1.4316))}
+#demo[data-open=""] .studio{margin-top:clamp(18px,3.4vh,40px)}
+[data-open=""] #mac{--dw:var(--mw);--x:calc(var(--mw)*-.055)}
+[data-open=""] #phone{--dw:calc(var(--mw)*.235);--x:calc(var(--mw)*.415);--y:calc(var(--mw)*.026);z-index:2}
+[data-open=""] :is(.tabs,.coach),#demo:not([data-open=""]) .intro,[data-open=phone] .tabs{display:none}
+.intro{position:relative;display:flex;align-items:end;justify-content:space-between;gap:16px 40px}.intro h1{flex:none}.intro .lead{margin:0 0 .3em;font-size:clamp(17px,1.35vw,22px);color:var(--soft);text-wrap:balance;text-align:end}
+
+/* One in front, with the coach beside it, all within one screen. The other waits behind, out of focus. */
+#demo:not([data-open=""]){--foot:clamp(26px,5vh,52px);--side:clamp(236px,21vw,336px);--gap:clamp(30px,3.6vw,64px);--mid:calc((var(--side) + var(--gap))/2)}
+#demo[data-open=mac]{--mw:max(420px,min((min(90vw,1548px) - var(--side) - var(--gap))*.955,(100svh - 196px)*1.4316))}
+[data-open=mac] #mac{--dw:var(--mw);--x:calc(var(--mid) - var(--mw)*.022);z-index:2}
+[data-open=mac] #phone{--dw:calc(var(--mw)*.25);--x:calc(var(--mid) + var(--mw)*.42);--y:calc(var(--mw)*-.045)}
+#demo[data-open=phone]{--mw:860px;--pw:clamp(280px,(100svh - 160px)*.487,440px)}
+[data-open=phone] #phone{--dw:var(--pw);--x:calc(var(--mid) + var(--pw)*.34);z-index:2}
+[data-open=phone] #mac{--dw:min(56vw,var(--pw)*2.3);--x:calc(var(--mid) - var(--pw)*.1);--y:calc(var(--dw)*-.04)}
+[data-open=mac] #phone,[data-open=phone] #mac{filter:blur(5px)}
+[data-open=mac] #phone:has(.pick:is(:hover,:focus-visible)),[data-open=phone] #mac:has(.pick:is(:hover,:focus-visible)){filter:blur(2px)}
+#demo:not([data-open=""]) .studio{cursor:zoom-out}#demo:not([data-open=""]) .device{cursor:auto}
+
+/* The coach: what this tab is for, then one step at a time */
+#product .tabs{position:relative;z-index:3;padding-bottom:clamp(10px,2vh,22px)}#product .tabs button{padding:9px 0 0;font-size:clamp(16px,1.35vw,21px);opacity:1}#product .tabs button:disabled{cursor:default}#product .tabs button:disabled:hover{color:var(--soft)}
+#product .tabs button[role=tab]::before{transform:scaleX(var(--p,0));transition:transform .7s cubic-bezier(.4,0,.1,1)}
+.scene{position:relative}
+.coach{position:absolute;z-index:3;left:0;top:0;bottom:var(--foot);width:var(--side);display:flex;flex-direction:column;padding-top:clamp(0px,min((100svh - 640px)*.42,(var(--mw)*.7 - 440px)*.6),150px);box-sizing:border-box;pointer-events:none}.coach :is(a,button:not(:disabled)){pointer-events:auto}
+.coach p{margin:0}#product .coach .lead{align-self:auto;font-size:clamp(23px,2.05vw,33px);line-height:1.14}#product .coach .soon{margin-bottom:10px}
+#when,#why{text-wrap:pretty}#when{margin-top:12px;line-height:1.45;color:var(--soft)}
+.do{margin-top:clamp(20px,3.4vh,34px);padding-top:clamp(18px,3vh,30px);border-top:1px solid var(--line)}.do:has(.next:empty){display:none}
+.next{position:relative;display:block;min-height:0;padding:0 0 0 22px;border:0;background:none;text-align:start;font-size:clamp(18px,1.4vw,21px);font-weight:650;line-height:1.3;letter-spacing:-.01em;text-wrap:balance;color:var(--m15)}.next:disabled{cursor:default}
+.next::before{content:"";position:absolute;left:3px;top:calc(.65em - 7px);width:7px;height:15px;border-radius:2px;background:var(--c);transform:skewX(-34deg)}
+#why{margin-top:8px;padding-left:22px;line-height:1.45}
+.ways{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:clamp(20px,3.4vh,34px)}.ways button:not(.btn){min-height:36px;padding:0;border:0;background:none;font-size:15px;color:var(--soft)}.ways button:not(.btn):hover{color:var(--ink)}.ways .btn{flex:none;margin-right:40%}
+.cue{border-radius:8px;outline:2px solid var(--c);outline-offset:3px;animation:cue 1.8s ease-out infinite}
+@keyframes cue{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 50%,transparent)}80%,100%{box-shadow:0 0 0 17px transparent}}
+
+/* The change between the states: each device travels to its new place, the rest cross fades. */
+#mac{view-transition-name:mac}#phone{view-transition-name:phone}
+::view-transition-group(mac),::view-transition-group(phone){animation-duration:.8s;animation-timing-function:cubic-bezier(.3,0,.1,1);z-index:2}
+[data-front=mac]::view-transition-group(mac),[data-front=phone]::view-transition-group(phone),[data-front=""]::view-transition-group(phone){z-index:3}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+
+/* Small screens: the laptop keeps its shape and scales down as one. Inside it, the app is a smaller window, so it stays readable. */
+@media(max-width:1000px){
+  .coach{padding-top:0;position:static;width:auto;max-width:36em;display:block;min-height:176px}.do{margin-top:12px;padding-top:12px}#when{margin-top:6px}.ways{margin-top:16px}
+  #demo:not([data-open=""]){--mid:0px;--foot:clamp(26px,6vw,60px)}#demo[data-open=mac]{--mw:min(88vw,max(300px,(100svh - 400px)*1.4316))}[data-open=mac] #phone{--x:calc(var(--mw)*.44)}
+  #demo[data-open=phone]{--pw:clamp(250px,(100svh - 360px)*.487,440px)}[data-open=phone] #phone{--x:0px}[data-open=phone] #mac{--dw:min(76vw,var(--pw)*2.4);--x:calc(var(--dw)*-.22)}
+}
+@media(max-width:820px){
+  .intro{display:block}.intro .lead{margin-top:12px;text-align:start}
+}
+@media(max-width:640px){
+  #mac .app{width:640px;height:415.900px}
+  #demo[data-open=""]{--mw:86vw}[data-open=""] #phone{--dw:calc(var(--mw)*.27);--x:calc(var(--mw)*.4)}
+  #demo[data-open=mac]{--mw:94vw}[data-open=mac] #mac{--x:-1.5vw}#product .tabs{gap:0 10px}#product .tabs button{font-size:14px;letter-spacing:-.03em}
+}
+@media(prefers-reduced-motion:reduce){.cue{animation:none}.device,.f-spot,#product .tabs button[role=tab]::before{transition:none!important}}

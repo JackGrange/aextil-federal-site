@@ -1,0 +1,103 @@
+/* The product as it looks today, for the screens of the laptop and the iPhone. The theme values and components are the
+   app's own. Everything is scoped to .f-app, so nothing here reaches the page around it. */
+.f-app{--paper:#08111C;--card:#0E1927;--sunk:#0B1421;--ink:#E7EDF6;--ink-2:#AEBFD4;--muted:#8296AE;--rule:#1D2B3E;--accent:#7CACE4;--accent-soft:#132840;--warn:#D79B57;--warn-bg:#2E2216;--stop:#C9776C;--good:#6FA98A;--pursue:#2C6FB8;--gold:#C99A35;--shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px -10px rgba(0,0,0,.7);
+  --f-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--f-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:var(--paper);--soft:var(--ink-2);--line:var(--rule);--c:var(--accent);--m15:var(--accent);--wash:var(--accent);
+  background:var(--paper);color:var(--ink);font:14.5px/1.45 var(--f-sans);letter-spacing:0;-webkit-font-smoothing:antialiased;color-scheme:dark}
+.f-app[data-ui=light]{--paper:#F6F8FB;--card:#FFFFFF;--sunk:#EDF1F7;--ink:#0C1826;--ink-2:#334862;--muted:#5E7088;--rule:#D5DDE8;--accent:#123C6D;--accent-soft:#E5EDF7;--warn:#8A5412;--warn-bg:#FAF0DF;--stop:#8A2F2A;--good:#1B5B3D;--pursue:#0E3D6B;--gold:#8A5412;--shadow:0 1px 2px rgba(12,24,38,.05),0 6px 18px -12px rgba(12,24,38,.24);color-scheme:light}
+.f-app :is(h1,h2,h3,h4,p,ul,ol,dl,dd,pre){margin:0;padding:0;list-style:none;max-width:none}
+.f-app :is(h1,h2,h3,h4){font-family:inherit;text-transform:none;letter-spacing:-.01em;font-weight:650;line-height:1.25}
+.f-app :is(header,footer){position:static;max-width:none;margin:0;padding:0;font-size:inherit}
+.f-app :is(em,i){font-style:normal}.f-app code,.f-app pre{font-family:var(--f-mono)}.f-app code{font-size:.93em}
+.f-app button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}.f-app button:disabled{cursor:default}
+.f-app button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+:is(#mac,.frame) .f-app{container:app/inline-size}
+
+/* chrome */
+.f-nav{flex:none;display:flex;align-items:center;gap:22px;height:54px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--rule)}
+.f-nav>svg{flex:none;width:34px;height:26px;--a:var(--ink);--c:#0A5CFF}
+.f-menu{display:flex;gap:4px;min-width:0}
+.f-menu button{flex:none;padding:7px 12px;border:0;border-radius:7px;background:none;font-size:15px;font-weight:560;color:var(--ink-2);white-space:nowrap;transition:background .3s,color .3s}
+.f-menu [aria-current]{background:var(--sunk);color:var(--ink);font-weight:640}
+.f-nav .firm{margin-left:auto;font-size:13px;color:var(--ink-2);white-space:nowrap}
+#pane{padding:18px 24px 40px;display:grid;grid-auto-rows:max-content;gap:13px;align-content:start;box-sizing:border-box}
+
+/* the light on the next step. It takes the exact edge and corners of the part it lights, so it never crosses a neighbor.
+   Everything outside it is dimmed. For a whole page there is no line at all, only the light. */
+.f-app .f-spot{position:absolute;left:0;top:0;z-index:4;box-sizing:border-box;border:1.5px solid var(--accent);border-radius:12px;box-shadow:0 0 0 3000px rgb(3 7 14/.52);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.4,0,.1,1),width .6s cubic-bezier(.4,0,.1,1),height .6s cubic-bezier(.4,0,.1,1),border-radius .6s,border-color .4s,opacity .4s}
+.f-app .f-spot.on{opacity:1}.f-app .f-spot.page{border-color:transparent}
+.f-app .f-spot.solo::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;animation:f-cue 1.9s ease-out infinite}
+.f-app .cue:not(.solo){outline:1.5px solid var(--accent);outline-offset:2px;animation:f-cue 1.9s ease-out infinite}.f-app .hit{border-color:var(--accent)}
+@keyframes f-cue{0%{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}80%,100%{box-shadow:0 0 0 9px transparent}}
+
+/* type and parts */
+.f-app h1{width:auto;white-space:normal;font-size:21px;letter-spacing:-.02em}
+.f-app h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.f-app h2 em{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink-2);white-space:nowrap}
+.f-app h3{font-size:15.5px;color:var(--accent)}.f-app code{font:13px var(--f-mono,ui-monospace,Menlo,monospace);color:var(--ink-2)}
+.f-app .f-soft,.f-app small{font-size:13px;color:var(--muted)}
+.f-app .f-card{padding:16px 18px;border:1px solid var(--rule);border-radius:12px;background:var(--card);color:var(--ink-2)}.f-app .f-card b,.f-app .f-card strong{color:var(--ink);font-weight:640}
+.f-app .f-btn{flex:none;min-height:34px;padding:5px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--sunk);font-size:14px;font-weight:600;white-space:nowrap;transition:background .3s,border-color .3s,opacity .3s}.f-app .f-btn:hover:not(:disabled){border-color:var(--accent)}.f-app .f-btn:disabled:not([aria-pressed=true]){opacity:.45}
+.f-app .f-btn.go{border-color:transparent;background:var(--accent);color:#07101b}.f-app .f-btn.wide{width:100%}.f-app .f-btn[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.f-app .f-acts{display:flex;flex-wrap:wrap;gap:8px}.f-app footer{margin-top:12px}
+.f-app .f-ok{color:var(--good);font-weight:600}.f-app .f-ok::before{content:"✓";margin-right:8px}
+.f-app .f-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:13px;align-items:stretch}.f-app .f-split.facts{grid-template-columns:minmax(0,1fr) minmax(0,1.95fr)}.f-app .f-split.wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.f-app .f-title{display:flex;align-items:baseline;gap:6px 14px;color:var(--ink-2)}.f-app .f-title b{color:var(--ink);font-weight:640}.f-app .f-title .f-end{margin-left:auto}.f-app .f-top{align-items:center}.f-app .f-top p{margin-top:3px}.f-app .f-top code{margin-right:8px}
+.f-app .f-pips{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:200px;margin:7px 0 8px}.f-app .f-pips i{height:6px;border-radius:3px;background:var(--rule)}.f-app .f-pips .y{background:var(--accent)}.f-app .f-pips .n{background:var(--warn)}
+.f-app .f-rec{padding:2px 11px;border-radius:20px;font-size:12.5px;font-weight:640;white-space:nowrap}.f-app .f-rec.pursue{background:var(--pursue);color:#fff}.f-app .f-rec.watch{background:var(--warn-bg);color:var(--warn)}.f-app .f-rec.pass{background:var(--sunk);color:var(--muted)}
+.f-app .f-tag{padding:2px 9px;border-radius:4px;background:var(--accent-soft);font:600 12px var(--f-mono,ui-monospace,Menlo,monospace);letter-spacing:.03em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.f-app .f-kv{display:grid;gap:7px}.f-app .f-kv div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:baseline}.f-app .f-kv dt{font-size:13px;color:var(--muted)}.f-app .f-kv dd{margin:0;color:var(--ink)}
+.f-app .f-seg{display:flex;gap:3px;padding:3px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}.f-app .f-seg button{display:flex;align-items:center;gap:7px;min-height:30px;padding:3px 13px;border:0;border-radius:7px;background:none;font-size:14px;font-weight:600;color:var(--ink-2);transition:background .3s,color .3s}.f-app .f-seg [aria-pressed=true]{background:var(--sunk);color:var(--ink)}.f-app .f-seg button:disabled{color:var(--muted);opacity:.6}
+.f-app .f-seg em{min-width:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--warn-bg);color:var(--warn);font-size:12px;line-height:18px;text-align:center}
+
+/* company */
+.f-app .f-docs,.f-app .f-facts{display:flex;flex-direction:column}
+.f-app .f-doc{position:relative;display:flex;justify-content:space-between;align-items:center;min-height:52px;border-bottom:1px solid var(--rule)}.f-app .f-doc::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}.f-app .f-doc.now::after{transform:none;animation:f-read .9s linear}.f-app .f-doc.done::after{transform:none;opacity:.55}.f-app .f-doc span{color:var(--good)}.f-app .f-doc.now span{color:var(--muted)}
+@keyframes f-read{from{transform:scaleX(0)}}
+.f-app .f-docs>.f-btn{margin-top:20px}.f-app .f-docs>.f-soft{margin-top:auto;padding-top:14px}
+.f-app .f-fact{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:42px;border-top:1px solid var(--rule)}.f-app .f-fact i{height:9px;width:62%;border-radius:5px;background:var(--rule)}.f-app .f-facts footer{min-height:34px;margin-top:auto;padding-top:12px}
+.f-app .f-pro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.f-app .f-pro p{margin-top:5px}.f-app .f-pro .f-kv{gap:4px}.f-app .f-pro .f-kv div{grid-template-columns:84px minmax(0,1fr)}.f-app .f-miss{color:var(--warn)}
+
+/* today, opportunities and pursuits */
+.f-app .f-opp{padding:11px 18px}.f-app .f-row{display:flex;align-items:center;gap:9px}.f-app .f-row h3{margin-right:auto}
+.f-app .f-meta{display:flex;flex-wrap:wrap;margin-top:5px;font-size:13px;color:var(--muted)}.f-app .f-meta>*+*{margin-left:11px;padding-left:11px;border-left:1px solid var(--rule)}.f-app .f-meta .f-soon{font-weight:600;color:var(--bad,#e07b6c)}.f-app .f-line1{margin-top:6px}
+.f-app .f-foot{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13.5px}.f-app .f-you::before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:var(--warn);vertical-align:1px}.f-app .f-you.done::before{background:var(--good)}.f-app .f-you.Passed::before{background:var(--muted)}.f-app .f-resp{margin:0 auto 0 14px;color:var(--muted)}
+.f-app .f-why{margin-top:10px;padding:11px 14px;border-left:2px solid var(--warn);border-radius:0 7px 7px 0;background:var(--sunk)}
+.f-app .f-pipe{display:grid;gap:13px;border-radius:12px}.f-app .f-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.f-app .f-stats div{padding:11px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--card);color:var(--ink-2)}.f-app .f-stats b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}
+.f-app .f-next{margin-top:7px}.f-app .f-next small{margin-right:10px}.f-app .f-opp.late{border-left:3px solid var(--warn)}.f-app .late .f-next b{color:var(--warn)}
+.f-app .f-log{margin:14px 0 4px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.f-app .f-log li{position:relative;padding-top:18px;font-size:13px;line-height:1.35}.f-app .f-log b,.f-app .f-log span{display:block}.f-app .f-log span{margin-top:3px;color:var(--muted)}.f-app .f-log li::before{content:"";position:absolute;left:0;right:-10px;top:5px;height:2px;background:var(--rule)}.f-app .f-log li:last-child::before{right:0}.f-app .f-log li::after{content:"";position:absolute;left:0;top:1px;width:10px;height:10px;border-radius:50%;background:var(--rule)}.f-app .f-log .on::after{background:var(--accent)}
+
+/* one opportunity: its assessment */
+.f-app .f-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;box-sizing:border-box;padding-block:11px}.f-app .f-bar small{display:block}.f-app .f-bar .f-btn{padding-inline:13px}.f-app .f-card .f-on{color:var(--good)}
+.f-app .f-prep{margin:0;padding:0;list-style:none;display:flex;gap:18px;font-size:13px}.f-app .f-prep li::before{content:"✓";margin-right:6px;color:var(--good)}.f-app .f-prep.run li{animation:f-prep .5s .1s both}.f-app .f-prep.run li:nth-child(2){animation-delay:.9s}.f-app .f-prep.run li:nth-child(3){animation-delay:1.7s}
+@keyframes f-prep{from{opacity:.15}}
+.f-app .f-cols{display:grid;grid-template-columns:1.35fr 1fr .8fr;gap:22px}.f-app .f-cols h2{margin-bottom:5px}.f-app .f-cols strong{display:block;font-size:16.5px}.f-app .f-cols p{margin-top:3px;font-size:13.5px}
+.f-app .f-flag{margin-top:12px;padding-top:11px;border-top:1px dashed var(--rule);color:var(--warn)}.f-app .f-flag::before{content:"!";display:inline-block;width:18px;margin-right:9px;border-radius:9px;background:var(--warn-bg);font-size:12px;font-weight:700;line-height:18px;text-align:center}
+.f-app .f-asks button{display:block;width:100%;margin-top:7px;padding:8px 12px;border:1px solid var(--rule);border-radius:8px;background:none;text-align:start;font-size:14px;font-weight:600;color:var(--accent)}.f-app .f-asks p{padding:9px 12px 4px;color:var(--ink)}
+
+/* one opportunity: its response */
+.f-app .f-split.work{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);border-radius:12px}
+.f-app .f-paper{padding:20px 26px;background:#fff;color:#111;border-radius:12px;font:14px/1.42 "Times New Roman",Times,serif}.f-app .f-paper h4{padding-bottom:8px;border-bottom:2px solid #c3cad4;font:650 15px/1.3 var(--f-sans)}.f-app .f-paper p{margin:0 -7px;padding:3px 7px;margin-top:5px;border-radius:4px;transition:background .5s}.f-app .f-paper .hot{background:#dbe8fb}.f-app .f-paper .gap{background:#fbf0dc;color:#7f4600}
+.f-app .f-gov{display:flex;flex-direction:column;gap:6px;padding:14px}.f-app .f-gov h2{margin:0 2px 3px}.f-app .f-q{border:1px solid var(--rule);border-radius:9px;background:var(--card)}.f-app .f-q>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:36px;padding:5px 11px;border:0;border-radius:8px;background:none;text-align:start}.f-app .f-q b{font-size:14px;font-weight:600}.f-app .f-q>button span{font-size:12.5px;color:var(--muted)}.f-app .f-q>button span::after{content:"✓";margin-left:7px;color:var(--good)}
+.f-app .f-q:has(>.f-acts){padding:8px 11px 10px}.f-app .f-q .f-acts{margin-top:7px;flex-wrap:nowrap}.f-app .f-q .f-btn{flex:1;min-height:32px;padding-inline:8px}.f-app .f-ev{display:grid;gap:7px;padding:3px 11px 11px;font-size:13.5px;color:var(--ink)}.f-app .f-ev small{display:block;font-size:12px}.f-app .f-gov footer{margin-top:auto;padding-top:4px}.f-app .f-gov .f-ok{padding:6px 2px}
+
+/* follow up and templates */
+.f-app .f-split.follow{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.f-app .f-line{display:grid;gap:8px;align-content:start;padding:12px}.f-app .f-step{position:relative;display:grid;align-content:center;grid-template-columns:1fr auto;min-height:88px;box-sizing:border-box;width:100%;padding:8px 14px 8px 42px;border:1px solid transparent;border-radius:9px;background:none;text-align:start;transition:background .4s}.f-app .f-step[aria-pressed=true]{background:var(--sunk)}.f-app .f-step b,.f-app .f-step span{grid-column:1}.f-app .f-step span{font-size:13.5px;color:var(--muted)}.f-app .f-step:disabled b{color:var(--muted)}
+.f-app .f-step::before{content:"";position:absolute;left:15px;top:calc(50% - 6px);width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}.f-app .f-step.on::before{border-color:var(--accent);background:var(--accent)}.f-app .f-step+.f-step::after{content:"";position:absolute;left:19px;bottom:calc(50% + 9px);width:1px;height:calc(100% - 11px);background:var(--rule)}
+.f-app .f-step.ask{gap:7px}.f-app .f-step .f-acts{grid-column:1/-1;flex-wrap:nowrap}.f-app .f-step em{grid-area:1/2/3/3;align-self:center;padding:2px 9px;border-radius:12px;background:var(--accent);color:#07101b;font-size:12.5px;font-weight:650}
+.f-app .plain .f-step{min-height:70px;padding-left:14px}.f-app .plain .f-step::before,.f-app .plain .f-step::after{display:none}.f-app .plain .f-soft{padding:6px 14px}
+.f-app .f-look{padding:18px 20px}.f-app .f-look .f-kv{gap:14px;margin-top:4px}.f-app .f-note{padding:13px 15px;border-radius:8px;background:var(--sunk);color:var(--ink)}.f-app .f-note small{display:block;margin-bottom:8px}.f-app .f-big{font-size:18px;line-height:1.35;color:var(--ink)}
+
+/* the BD Research Tool on the iPhone, in the same theme */
+.f-head{flex:none;display:flex;align-items:center;gap:9px;margin:0 -18px 14px!important;padding:4px 18px 12px!important;border-bottom:1px solid var(--rule);font-size:16px;font-weight:650}.f-head svg{width:27px;height:21px;--a:var(--ink);--c:#0A5CFF}.f-head .f-chip{margin-left:auto}
+.f-app .said{margin:0 0 16px auto;padding:10px 16px}.f-app .ans ul{margin:12px 0;display:grid;gap:8px}.f-app .ans li{padding-left:20px}
+.f-app .said::before{border-radius:14px;background:var(--accent-soft)}.f-app .ans li::before{width:5px;height:5px;top:.62em;left:7px;border-radius:50%;transform:none}.f-app .seek span i{width:7px;height:7px;border-radius:50%;transform:none}
+.f-app .composer{border:1px solid var(--rule);border-radius:12px;background:var(--sunk)}.f-app .composer svg{border-radius:9px}
+
+/* a small window, as on a phone */
+@container app (max-width:800px){
+  .f-app .f-nav{gap:10px;padding:0 14px;height:50px}.f-app .f-nav .firm{display:none}.f-app .f-menu{gap:0}.f-app .f-menu button{padding:7px 9px}
+  #pane{padding:14px;gap:10px}.f-app .f-card{padding:13px 14px}.f-app .f-split{gap:10px}.f-app .f-fact{grid-template-columns:84px minmax(0,1fr)}.f-app .f-fact small{display:none}.f-app .f-paper{padding:16px 18px;font-size:13.5px}.f-app .f-gov{padding:11px}.f-app .f-q>button span{display:none}.f-app .f-q .f-acts{flex-wrap:wrap}.f-app .f-q .f-btn{padding-inline:6px}
+  .f-app .f-bar{display:block}.f-app .f-bar>*+*{margin-top:9px}.f-app .f-prep{flex-wrap:wrap;gap:4px 14px}.f-app .f-kv div{grid-template-columns:96px minmax(0,1fr)}.f-app .f-title .f-end:not(.f-seg){display:none}.f-app .f-top{flex-wrap:wrap}.f-app .f-cols{gap:14px}.f-app .f-gov h2{letter-spacing:0;font-size:11px}.f-app .f-gov h2 em{white-space:nowrap}.f-app .f-pro{gap:14px}.f-app .f-step .f-acts{flex-wrap:wrap}.f-app .f-gov h2{gap:6px;letter-spacing:.02em}.f-app .f-gov h2 em{font-size:12px}.f-app .f-meta>*+*{margin-left:8px;padding-left:8px}
+}

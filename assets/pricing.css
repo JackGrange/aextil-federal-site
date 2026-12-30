@@ -1,0 +1,33 @@
+/* Only what the pricing page adds. Type, color, sliders, lists, buttons and the closing band come from site.css, what every
+   inner page shares from pages.css, and the app on the screen from app-demo.css. */
+
+/* the three things a plan is priced on, each with the shape that stands for it in the picture */
+.ask{display:flex;flex-direction:column;justify-content:center}
+.ask .lead{margin-bottom:clamp(6px,3.4vh,36px);font-size:clamp(18px,min(1.85vw,3.1vh),28px)}.ask input{height:clamp(34px,5vh,44px)}
+.ask .sl{padding-block:clamp(2px,.7vh,8px);font-size:clamp(17px,1.35vw,22px)}
+.ask .sl span{display:flex;align-items:center}
+.key{flex:none;width:16px;height:19px;margin-right:12px;fill:var(--m15)}.win-k{height:14px;border:2px solid var(--m15);border-top-width:5px;border-radius:3px}.sheet-k{width:14px;margin-left:1px;margin-right:13px;border-radius:2px;background:linear-gradient(var(--bg),var(--bg)) 3px 5px/8px 2px no-repeat,linear-gradient(var(--bg),var(--bg)) 3px 9px/8px 2px no-repeat,linear-gradient(var(--bg),var(--bg)) 3px 13px/5px 2px no-repeat,var(--m15)}
+.ask .acts{margin-top:clamp(8px,2.4vh,26px)}.ask .note{margin-top:clamp(8px,1.4vh,12px);text-wrap:pretty}.ask .note+.note{margin-top:clamp(4px,.8vh,8px)}
+
+/* the workspaces, standing in the studio. Everything lies on one tilted wall, lit from the upper right, and moves to its new place. */
+.yard figcaption{margin-top:clamp(20px,4.4vh,46px);font-size:15px;color:var(--soft);text-align:end}
+.man{fill:#7cace4}
+
+/* what the platform includes: six parts on the left, the product itself on the right */
+#included{padding-block:clamp(36px,6vh,84px) clamp(20px,3vh,36px)}#included>h2{margin-bottom:clamp(18px,3.4vh,40px);font-size:min(var(--title),5.7vw);white-space:nowrap}
+.frame{position:relative;aspect-ratio:900/560;overflow:hidden;border-radius:12px;background:#08111c;box-shadow:0 0 0 1px var(--line),-22px 30px 50px -26px rgb(6 16 34/.5)}
+.frame .app{width:900px;height:560px}.frame #pane[hidden]{display:none}.frame #pane{flex:1 1 0;min-height:0;overflow:hidden}
+/* the BD Research Tool, laid out as on the home page */
+.tool,.f-nav .f-chip{display:none}.talks :is(.f-menu,.firm){display:none}.talks .tool{display:block;font-size:16px;font-weight:650}.talks .f-chip{display:block;margin-left:auto}
+.bench{--fs:16px;flex:1 1 0;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;padding:20px 24px 22px}.bench[hidden]{display:none}
+.bench .past{grid-template-columns:minmax(0,1fr)}.bench .past .it{grid-template-columns:minmax(0,1fr);gap:2px;font-size:15px;padding:10px 12px}.bench .past .it b,.bench .past .it small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bench .past .it b{font-size:15px}.bench .past .it small{font-size:13px}.bench .past .it span{font-size:13px}
+.bench .thread{min-height:0;padding-left:20px;gap:12px}.bench .talk{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none}
+.bounds .note a{color:var(--m15)}
+
+
+@media(max-width:900px){
+  .ask input{height:44px}.frame{order:-1}.yard figcaption{margin-top:20px;text-align:start}.ask .note{max-width:none}
+}
+@media(max-width:640px){.frame{aspect-ratio:640/520}.frame .app{width:640px;height:520px}.bench{--fs:15.5px}}
+@media(max-width:640px){.bench{grid-template-columns:minmax(0,1fr);padding:14px 16px 16px}.bench .past{display:none}.bench .thread{padding-left:0;border-left:0}}
+@media(max-width:360px){.wall .win b{left:7px;right:4px}}
